@@ -1,0 +1,8 @@
+librosa
+scikit-learn
+plotly
+dash
+pandas
+numpy
+joblib
+soundfile
