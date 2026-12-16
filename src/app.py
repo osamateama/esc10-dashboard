@@ -70,12 +70,17 @@ for f in (fig_dist, fig_cm, fig_f1):
 
 # ---------- App layout ----------
 app = Dash(__name__)
+server = app.server   # needed for deployment (gunicorn)
 
 
 @app.server.route("/audio/<path:name>")
 def serve_audio(name):
     """Serve wav files so the browser can play them."""
-    return send_from_directory(AUDIO_DIR.resolve(), name)
+    return send_from_directory(
+        AUDIO_DIR.resolve(), name,
+        mimetype="audio/wav",
+        as_attachment=False,
+    )
 
 
 def card(children, **style):
@@ -187,7 +192,10 @@ def update(filename):
     for f in (fig_wave, fig_mel, fig_proba, fig_pca):
         f.update_layout(template="plotly_white", margin=dict(l=10, r=10, t=50, b=10))
 
-    return f"/audio/{filename}", kpis, fig_wave, fig_mel, fig_proba, fig_pca
+        import base64
+    with open(AUDIO_DIR / filename, "rb") as f:
+        audio_src = "data:audio/wav;base64," + base64.b64encode(f.read()).decode()
+    return audio_src, kpis, fig_wave, fig_mel, fig_proba, fig_pca
 
 
 if __name__ == "__main__":
