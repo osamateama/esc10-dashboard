@@ -162,17 +162,17 @@ Run `python src/app.py` and open `http://127.0.0.1:8050`.
 
 **Interaction:** pick a test clip from the dropdown. The audio player, KPI cards, waveform, spectrogram, probability chart, and PCA marker all update. Every chart also supports Plotly's built-in hover, zoom, and pan.
 
-| Panel | What it shows |
-|---|---|
-| KPI cards | Overall accuracy, true class, predicted class, confidence, correct/wrong |
-| Audio player | Listen to the selected clip |
-| Waveform | Amplitude over time for the selected clip |
-| Mel-spectrogram | Time x frequency x intensity (the sound as an image) |
-| Class probabilities | Model confidence per class; the true class is shown in green |
-| PCA scatter | All 400 clips projected to 2D, colored by class; the selected clip is marked with a star |
-| Confusion matrix | True vs. predicted labels on the test set |
-| F1-score per class | Strongest and weakest classes |
-| Class balance | Clips per class, split into train and test |
+| Panel | Chart type | Plotly function | What it shows |
+|---|---|---|---|
+| KPI cards | Text cards (not a chart) | Dash HTML components | Overall accuracy, true class, predicted class, confidence, correct/wrong |
+| Audio player | Audio element (not a chart) | `html.Audio` | Listen to the selected clip |
+| Waveform | Line chart | `go.Scatter` (mode `lines`) | Amplitude over time for the selected clip |
+| Mel-spectrogram | Heatmap | `px.imshow` | Time x frequency x intensity (the sound as an image) |
+| Class probabilities | Horizontal bar chart | `go.Bar` | Model confidence per class; the true class is shown in green |
+| PCA scatter | Scatter plot | `px.scatter` + `go.Scatter` | All 400 clips projected to 2D, colored by class; the selected clip is marked with a star |
+| Confusion matrix | Annotated heatmap | `px.imshow` | True vs. predicted labels on the test set |
+| F1-score per class | Horizontal bar chart | `px.bar` | Strongest and weakest classes |
+| Class balance | Stacked bar chart | `px.bar` | Clips per class, split into train and test |
 
 ## 7. Libraries Used
 
